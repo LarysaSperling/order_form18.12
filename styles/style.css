@@ -92,9 +92,24 @@
   gap: 12px;
   border-radius: 14px;
   box-shadow: 0px 2px 10px 2px #00000040;
-  animation: notificationOpen 0.25s ease;
+
   transform-origin: 100% 0%;
+  transform: translateX(60%) scale(0.9);
+  opacity: 0;
+
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  will-change: transform, opacity;
 }
+
+.notification.is-visible {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+}
+.notification.is-hiding {
+  transform: translateX(120%) scale(0.95);
+  opacity: 0;
+}
+
 
 .notification__icon {
   background-color: white;
@@ -142,15 +157,3 @@
   background-color: rgb(223, 44, 44);
 }
 
-@keyframes notificationOpen {
-  0% {
-    transform: translateX(60%);
-    scale: 0.9;
-    opacity: 0.5;
-  }
-  100% {
-    transform: translateX(0%);
-    scale: 1;
-    opacity: 1;
-  }
-}
